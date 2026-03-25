@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #0F172A;
+  --secondary: #14B8A6;
+  --danger: #EF4444;
+  --bg-light: #F8FAFC;
+  --text-dark: #1F2937;
+  --text-muted: #64748B;
+  --card-bg: #FFFFFF;
+  --sidebar-bg: #0F172A;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Glass Utilities ─────────────────────────────── */
+.glass-light {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Legacy alias used in some components */
+.glass {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Shadow ──────────────────────────────────────── */
+.shadow-premium {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+/* ─── Buttons ─────────────────────────────────────── */
+@layer components {
+  .btn-teal {
+    @apply px-8 py-4 rounded-2xl bg-[#14B8A6] hover:bg-[#0D9488] text-white font-bold transition-all duration-300 shadow-xl shadow-teal-500/20 active:scale-[0.97] flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply px-8 py-4 rounded-2xl border-2 border-slate-200 hover:border-teal-500 hover:text-teal-600 text-slate-600 font-bold transition-all duration-300 active:scale-[0.97] flex items-center justify-center gap-2;
+  }
+
+  .card-startup {
+    @apply bg-white p-8 rounded-[2rem] border border-slate-100 shadow-soft hover:shadow-premium transition-all duration-500 hover:-translate-y-2;
+  }
+
+  .gradient-text-startup {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-blue-600;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer text-slate-400 hover:bg-white/5 hover:text-teal-400;
+  }
+
+  .sidebar-item.active {
+    @apply bg-teal-500 text-white shadow-lg shadow-teal-500/20;
+  }
+}
+
+/* ─── Custom Scrollbar ────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ─── Animations ──────────────────────────────────── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow-red {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.5s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeInScale 0.4s ease forwards;
+}
